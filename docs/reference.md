@@ -366,7 +366,7 @@ real parent-client directions with Azure-backed Codex and Claude Max. Opposite
 worker processes, MCP tool results, random file challenges, and counter deltas
 were checked rather than trusting a model's self-identification. CI never uses
 real credentials.
-The CI matrix covers macOS/Linux and Node 22/24. PTY tests exercise keyboard input,
+The CI matrix covers macOS/Linux and Node 22/24/26. PTY tests exercise keyboard input,
 API-key masking, cancellation, cursor restoration, `NO_COLOR`, and piped install.
 
 `arelay stats` counts native task attempts separately from API requests. Counters

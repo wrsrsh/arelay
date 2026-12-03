@@ -8,8 +8,9 @@ PREFIX="${ARELAY_PREFIX:-$HOME/.local}"
 VERSION="${ARELAY_VERSION:-latest}"
 case "$(uname -s)" in Darwin|Linux) ;; *) echo 'arelay supports macOS and Linux.' >&2; exit 1 ;; esac
 command -v curl >/dev/null 2>&1 || { echo 'curl is required.' >&2; exit 1; }
-command -v node >/dev/null 2>&1 || { echo 'Node.js 22+ is required. On macOS: brew install node' >&2; exit 1; }
-node -e 'if (Number(process.versions.node.split(".")[0]) < 22) process.exit(1)' || { echo 'Node.js 22+ is required.' >&2; exit 1; }
+command -v node >/dev/null 2>&1 || { echo 'Node.js 22.20+ or 24.5+ is required. On macOS: brew install node' >&2; exit 1; }
+# 22.20 and 24.5 are the first releases on OpenSSL 3.5 (hybrid X25519MLKEM768 TLS by default); 23.x never got it.
+node -e 'const [a, b] = process.versions.node.split(".").map(Number); if (a < 22 || (a === 22 && b < 20) || a === 23 || (a === 24 && b < 5)) process.exit(1)' || { echo 'Node.js 22.20+ or 24.5+ is required.' >&2; exit 1; }
 case "$PREFIX" in /*) ;; *) echo 'ARELAY_PREFIX must be an absolute path.' >&2; exit 1 ;; esac
 case "$VERSION" in latest) BASE="https://github.com/$REPO/releases/latest/download" ;; v[0-9]*) BASE="https://github.com/$REPO/releases/download/$VERSION" ;; *) echo 'ARELAY_VERSION must be latest or a v-prefixed release tag.' >&2; exit 1 ;; esac
 
