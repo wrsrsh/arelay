@@ -6,9 +6,9 @@
   "private": true,
   "license": "MIT",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.20.0"
   },
-  "packageManager": "pnpm@11.25.0",
+  "packageManager": "pnpm@12.26.0",
   "bin": {
     "arelay": "dist/arelay.mjs"
   },
@@ -24,16 +24,16 @@
     "check": "pnpm typecheck && pnpm test && pnpm format:check && pnpm build"
   },
   "dependencies": {
-    "@clack/prompts": "^1.8.1",
-    "@modelcontextprotocol/sdk": "^1.32.0",
+    "@clack/prompts": "^1.9.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "smol-toml": "^1.9.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^22.20.5",
-    "esbuild": "^0.25.12",
-    "prettier": "^3.9.10",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.1",
     "tsx": "^4.23.15",
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.2"
   }
 }

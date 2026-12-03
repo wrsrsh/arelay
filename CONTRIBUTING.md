@@ -1,6 +1,6 @@
 # Contributing
 
-Use Node.js 22+, Python 3.9+ for PTY tests, and the pnpm version declared in `package.json`.
+Use Node.js 22.20+, Python 3.9+ for PTY tests, and the pnpm version declared in `package.json`.
 
 ```sh
 pnpm install --frozen-lockfile
