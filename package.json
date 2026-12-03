@@ -6,7 +6,7 @@
   "private": true,
   "license": "MIT",
   "engines": {
-    "node": ">=22.20.0"
+    "node": "^22.20.0 || >=24.5.0"
   },
   "packageManager": "pnpm@12.26.0",
   "bin": {

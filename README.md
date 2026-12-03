@@ -14,7 +14,7 @@ need a separate chatgpt login.
 brew install wrsrsh/tap/arelay && arelay install
 ```
 
-or, with node 22.20+ installed:
+or, with node 22.20+ or 24.5+ installed:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/wrsrsh/arelay/main/install.sh | sh
